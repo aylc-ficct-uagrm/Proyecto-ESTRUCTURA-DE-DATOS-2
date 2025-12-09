@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LABERINTOS</title>
+  <link rel="stylesheet" href="/templates/style.css">
+</head>
+<body>
+  <div class="contenedor-principal">
+    <h1>Generador de Laberintos</h1>
+
+    <div class="panel">
+      <div class="fila-inputs">
+        <div class="grupo">
+          <label>Filas:</label>
+          <input id="filas" type="number" value="15" min="5" max="30">
+        </div>
+        <div class="grupo">
+          <label>Columnas:</label>
+          <input id="columnas" type="number" value="15" min="5" max="30">
+        </div>
+      </div>
+
+      <div class="fila-botones">
+        <button id="btnGenerarDFS">Generar Laberinto (DFS)</button>
+        <button id="btnOrigen">ORIGEN</button>
+        <button id="btnInicio">INICIO</button>
+        <button id="btnFinal">FINAL</button>
+        <button id="btnCalcular">CALCULAR</button>
+      </div>
+    </div>
+
+    <div class="contenedor-laberinto">
+      <canvas id="canvasLaberinto"></canvas>
+    </div>
+
+    <!-- Lista de coordenadas -->
+    <div id="listaRecorridos" class="panel" style="margin-top:20px;">
+      <h3>Recorridos (coordenadas)</h3>
+      <ul id="listaCamino"></ul>
+    </div>
+  </div>
+
+  <script src="/templates/script.js"></script>
+</body>
+</html>

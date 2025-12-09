@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arbol Binario</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ADT ARBOLES DE BUSQUEDA</h1>
+      <p><strong>ABB / AVL / M-Vías</strong></p>
+    </header>
+
+    <main>
+      <section class="operations-panel">
+        <h2>Operaciones</h2>
+
+        <form action="/cambiar_tipo" method="POST">
+          <div class="operation-group">
+            <h3>Tipo de árbol</h3>
+            <select name="tipo_arbol" onchange="this.form.submit()">
+              <option value="abb" {% if tipo_arbol == 'abb' %}selected{% endif %}>ABB (BST)</option>
+              <option value="avl" {% if tipo_arbol == 'avl' %}selected{% endif %}>AVL</option>
+              <option value="mvias" {% if tipo_arbol == 'mvias' %}selected{% endif %}>M-Vías</option>
+            </select>
+          </div>
+        </form>
+
+        <form action="/insertar" method="POST">
+          <div class="operation-group">
+            <h3>Insertar valor</h3>
+            <input type="number" name="valor" placeholder="Ingresa un número" required step="1" />
+            <button type="submit">Insertar</button>
+          </div>
+        </form>
+
+        <form action="/eliminar" method="POST">
+          <div class="operation-group">
+            <h3>Eliminar valor</h3>
+            <input type="number" name="valor" placeholder="Valor a eliminar" required step="1" />
+            <button type="submit">Eliminar</button>
+          </div>
+        </form>
+
+        <form action="/buscar" method="POST">
+          <div class="operation-group">
+            <h3>Buscar valor</h3>
+            <input type="number" name="valor" placeholder="Valor a buscar" required step="1" />
+            <button type="submit">Buscar</button>
+          </div>
+        </form>
+
+        <form action="/espejo" method="POST" style="display: inline;">
+          <button type="submit">Mostrar Espejo</button>
+        </form>
+
+        <div class="utility-buttons">
+          <form action="/recorridos" method="POST" style="display: inline;">
+            <button type="submit">Ver recorridos</button>
+          </form>
+          <form action="/informacion" method="POST" style="display: inline;">
+            <button type="submit">Información</button>
+          </form>
+          <form action="/ejemplo" method="POST" style="display: inline;">
+            <button type="submit">Cargar ejemplo</button>
+          </form>
+          <form action="/limpiar" method="POST" style="display: inline;">
+            <button type="submit">Limpiar árbol</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="results-panel">
+        <h2>Resultados</h2>
+
+        {% if mensaje %}
+        <div class="message-area">
+          {{ mensaje }}
+        </div>
+        {% endif %}
+
+        <div class="info-cards">
+          <div class="info-card">
+            <h4>Tipo</h4>
+            <span>{{ tipo_arbol|upper if tipo_arbol else 'ABB' }}</span>
+          </div>
+          <div class="info-card">
+            <h4>Nodos</h4>
+            <span>{{ cantidad if cantidad is defined else '0' }}</span>
+          </div>
+          <div class="info-card">
+            <h4>Altura</h4>
+            <span>{{ altura if altura is defined else '0' }}</span>
+          </div>
+        </div>
+
+        <div class="tree-structure">
+  <h3>Estructura del Árbol</h3>
+
+  <div style="display:flex; gap:50px; justify-content:center; align-items:start; flex-wrap:wrap;">
+    <div>
+      <h4>Arbol Original</h4>
+      <pre>{{ estructura_visual if estructura_visual else 'Arbol vacio' }}</pre>
+    </div>
+
+    {% if estructura_espejo %}
+    <div>
+      <h4>Arbol Espejo</h4>
+      <pre>{{ estructura_espejo }}</pre>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+        {% if mostrar_recorridos %}
+        <div class="traversals-section">
+          <h3>Recorridos del Árbol</h3>
+          <div class="traversal-item">
+            <strong>InOrden (Izq → Raíz → Der):</strong>
+            <span>{{ inorden if inorden else '' }}</span>
+          </div>
+          <div class="traversal-item">
+            <strong>PreOrden (Raíz → Izq → Der):</strong>
+            <span>{{ preorden if preorden else '' }}</span>
+          </div>
+          <div class="traversal-item">
+            <strong>PostOrden (Izq → Der → Raíz):</strong>
+            <span>{{ postorden if postorden else '' }}</span>
+          </div>
+        </div>
+        {% endif %}
+      </section>
+    </main>
+  </div>
+</body>
+</html>
